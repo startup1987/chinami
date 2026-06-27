@@ -91,6 +91,24 @@ npm run build
 npm run start
 ```
 
+## Vercelへのデプロイ
+
+このリポジトリは複数のアプリを含むため、**Root Directory の指定が重要**です。
+
+1. このブランチをGitHubにプッシュ済みであることを確認します。
+2. [Vercel](https://vercel.com/) で **New Project** → このリポジトリをインポートします。
+3. **Root Directory** を `ai-knowledge-cards` に設定します（ここを忘れるとビルドに失敗します）。
+   - Framework Preset は自動で **Next.js** が選ばれます。
+4. **Environment Variables** に以下を設定します（ローカルの `.env.local` と同じ）。
+   - `ANTHROPIC_API_KEY`
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - （任意）`ANTHROPIC_MODEL`
+5. 事前にSupabaseの **SQL Editor** で `supabase/schema.sql` を実行しておきます。
+6. **Deploy** を押します。
+
+> 生成APIには `maxDuration = 60`（秒）を設定しています。AI生成は時間がかかる場合があるため、関数のタイムアウトに余裕のあるプランを推奨します（プランによって上限が異なります）。
+
 ## 使い方の流れ
 
 1. アプリを開く（AI活用ノウハウカード一覧が表示される）。
